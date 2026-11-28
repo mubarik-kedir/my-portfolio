@@ -85,3 +85,14 @@ document.getElementById('theme').onclick = () => {
   root.dataset.theme = next;
   try { localStorage.setItem('theme', next); } catch (e) {}
 };
+// ====== Reveal on scroll + skill bars ======
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    const bar = e.target.querySelector('.bar i');
+    if (bar) bar.style.width = bar.dataset.w + '%';
+    io.unobserve(e.target);
+  });
+}, { threshold: .2 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
