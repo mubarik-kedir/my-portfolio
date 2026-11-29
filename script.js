@@ -96,3 +96,13 @@ const io = new IntersectionObserver(entries => {
   });
 }, { threshold: .2 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+// ====== Active link + back to top ======
+const links = [...menu.querySelectorAll('a')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+const topBtn = document.getElementById('top');
+addEventListener('scroll', () => {
+  const y = scrollY + 120;
+  secs.forEach((s, i) => links[i].classList.toggle('active', s.offsetTop <= y && s.offsetTop + s.offsetHeight > y));
+  topBtn.classList.toggle('show', scrollY > 500);
+});
+topBtn.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
