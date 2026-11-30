@@ -106,3 +106,15 @@ addEventListener('scroll', () => {
   topBtn.classList.toggle('show', scrollY > 500);
 });
 topBtn.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+// ====== Contact form: validates, then opens your email app ======
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = name.value.trim(), m = email.value.trim(), t = msg.value.trim(), err = document.getElementById('error');
+  err.className = 'error';
+  if (!n || !m || !t) return err.textContent = 'Please fill in your name, email and message.';
+  if (!/^\S+@\S+\.\S+$/.test(m)) return err.textContent = 'Enter a valid email address, like name@example.com.';
+  err.textContent = 'Opening your email app…'; err.classList.add('ok');
+  location.href = `mailto:mubarikkedir78@gmail.com?subject=${encodeURIComponent('Portfolio message from ' + n)}&body=${encodeURIComponent(t + '\n\nFrom: ' + n + ' (' + m + ')')}`;
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
