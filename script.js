@@ -114,7 +114,8 @@ document.getElementById('form').addEventListener('submit', e => {
   if (!n || !m || !t) return err.textContent = 'Please fill in your name, email and message.';
   if (!/^\S+@\S+\.\S+$/.test(m)) return err.textContent = 'Enter a valid email address, like name@example.com.';
   err.textContent = 'Opening your email app…'; err.classList.add('ok');
-  location.href = `mailto:mubarikkedir78@gmail.com?subject=${encodeURIComponent('Portfolio message from ' + n)}&body=${encodeURIComponent(t + '\n\nFrom: ' + n + ' (' + m + ')')}`;
+  location.href = `mailto:mubarikkedir78@gmail.com?subject=${
+    encodeURIComponent('Portfolio message from ' + n)}&body=${encodeURIComponent(t + '\n\nFrom: ' + n + ' (' + m + ')')}`;
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
